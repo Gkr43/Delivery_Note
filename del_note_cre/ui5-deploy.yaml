@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "4.0"
+metadata:
+  name: pepkor.deliverynote
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          destination: GWDEV_BAS_BASICAUTH_251031
+          url: http://gwdevs:4431
+          client: '310'
+        app:
+          name: ZDELIVERY_NOTE
+          package: ZJD_UI5
+          transport: ND1K905380
+        exclude:
+          - /test/
+          - /localService/

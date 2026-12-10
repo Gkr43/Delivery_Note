@@ -1,0 +1,59 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:form="sap.ui.layout.form">
+  <Dialog
+    id="adaptFiltersDialog"
+    title="{i18n>dialogAdaptFiltersTitle}"
+    contentWidth="480px">
+    <content>
+      <form:SimpleForm
+        editable="true"
+        layout="ResponsiveGridLayout"
+        labelSpanXL="4"
+        labelSpanL="4"
+        labelSpanM="4"
+        labelSpanS="12">
+        <form:content>
+          <Label text="{i18n>lblShippingPoint}" />
+          <Input
+            value="{ui>/filterShippingPoint}"
+            showValueHelp="true"
+            valueHelpRequest=".onShippingPointValueHelp" />
+
+          <Label text="{i18n>lblPlannedDateRange}" />
+          <Select selectedKey="{ui>/filterPlannedDateKey}">
+            <items>
+              <core:Item key="next7" text="{i18n>filterDateNext7}" />
+              <core:Item key="today" text="{i18n>filterDateToday}" />
+              <core:Item key="all" text="{i18n>filterDateAll}" />
+              <core:Item key="past" text="{i18n>filterDatePast}" />
+            </items>
+          </Select>
+
+          <Label text="{i18n>lblSalesOrderNumber}" />
+          <Input
+            value="{ui>/filterSalesOrder}"
+            placeholder="{i18n>placeholderSalesOrder}" />
+
+          <Label text="{i18n>lblStatusFilter}" />
+          <MultiComboBox
+            selectedKeys="{ui>/filterStatuses}"
+            placeholder="{i18n>placeholderSelectStatuses}">
+            <items>
+              <core:Item key="Today" text="{i18n>statusToday}" />
+              <core:Item key="Late" text="{i18n>statusLate}" />
+              <core:Item key="Ready" text="{i18n>statusReady}" />
+              <core:Item key="Locked" text="{i18n>statusLocked}" />
+            </items>
+          </MultiComboBox>
+        </form:content>
+      </form:SimpleForm>
+    </content>
+    <buttons>
+      <Button text="{i18n>btnResetDefaults}" press=".onResetFilters" />
+      <Button text="{i18n>btnCancel}" press=".onCloseAdaptFilters" />
+      <Button text="{i18n>btnApplyFilters}" type="Emphasized" press=".onApplyAdaptFilters" />
+    </buttons>
+  </Dialog>
+</core:FragmentDefinition>

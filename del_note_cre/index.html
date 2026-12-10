@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Delivery Note Creation</title>
+    <meta name="description" content="Pepkor Lifestyle SAP Fiori Outbound Delivery Note Creation application with MVC architecture, XML views, and JavaScript controllers." />
+    <meta property="og:title" content="Delivery Note Creation" />
+    <meta property="og:description" content="Pepkor Lifestyle SAP Fiori Outbound Delivery Note Creation application with MVC architecture, XML views, and JavaScript controllers." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- SAPUI5 Bootstrap with SAP Fiori Horizon Theme -->
+    <script
+      id="sap-ui-bootstrap"
+      src="https://ui5.sap.com/resources/sap-ui-core.js"
+      data-sap-ui-theme="sap_horizon"
+      data-sap-ui-resourceroots='{
+        "pepkor.deliverynote": "./webapp"
+      }'
+      data-sap-ui-libs="sap.m, sap.ui.core, sap.ui.layout, sap.ui.comp, sap.f"
+      data-sap-ui-oninit="module:sap/ui/core/ComponentSupport"
+      data-sap-ui-compatVersion="edge"
+      data-sap-ui-async="true"
+      data-sap-ui-preload=""
+      data-sap-ui-frameOptions="allow">
+    </script>
+  </head>
+  <body class="sapUiBody sapUiSizeCompact" id="content">
+    <div
+      id="container"
+      data-sap-ui-component
+      data-name="pepkor.deliverynote"
+      data-id="container"
+      data-settings='{"id": "pepkorDeliveryNote"}'
+      style="height: 100vh; width: 100%;">
+    </div>
+  </body>
+</html>
+

@@ -1,0 +1,228 @@
+<mvc:View
+  controllerName="pepkor.deliverynote.controller.Worklist"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.f"
+  xmlns:fb="sap.ui.comp.filterbar"
+  xmlns:layout="sap.ui.layout"
+  xmlns:core="sap.ui.core"
+  height="100%">
+
+  <Page
+    id="worklistPage"
+    title="{i18n>appTitle}"
+    showHeader="false"
+    enableScrolling="false"
+    busy="{ui>/isDataLoading}"
+    busyIndicatorDelay="0"
+    backgroundDesign="Solid">
+
+    <content>
+      <!-- Breadcrumbs -->
+      <VBox id="worklistMainBox" class="sapUiResponsiveMargin worklistMainContainer">
+        
+
+        <!-- Standard SAP Fiori FilterBar -->
+        <fb:FilterBar
+          id="filterBar"
+          search=".onFilterGo"
+          clear=".onClearFilters"
+          reset=".onClearFilters"
+          showClearOnFB="true"
+          showGoOnFB="true"
+          showRestoreButton="false"
+          showFilterConfiguration="false"
+          useToolbar="false"
+          class="sapUiSmallMarginTop sapUiSmallMarginBottom">
+          <fb:filterGroupItems>
+            <!-- Order Status Filter -->
+            <!-- <fb:FilterGroupItem
+              name="Status"
+              label="{i18n>filterStatus}"
+              groupName="Basic"
+              visibleInFilterBar="true">
+              <fb:control>
+                <Select
+                  id="filterStatusSelect"
+                  width="100%"
+                  selectedKey="{ui>/filterStatus}"
+                  items="{/Statuses}">
+                  <core:Item key="{key}" text="{name}" />
+                </Select>
+              </fb:control>
+            </fb:FilterGroupItem> -->
+
+            <!-- Shipping Point Filter -->
+            <fb:FilterGroupItem
+              name="ShippingPoint"
+              label="{i18n>filterShippingPoint}"
+              groupName="Basic"
+              visibleInFilterBar="true">
+              <fb:control>
+                <Select
+  id="filterShippingPointSelect"
+  width="100%"
+  selectedKey="{ui>/filterShippingPoint}"
+  items="{/ShippingPoints}">
+  <core:Item key="{key}" text="{name}" />
+</Select>
+              </fb:control>
+            </fb:FilterGroupItem>
+
+            <!-- Customer / Sold-To Filter -->
+            <fb:FilterGroupItem
+              name="Customer"
+              label="{i18n>filterCustomer}"
+              groupName="Basic"
+              visibleInFilterBar="true">
+              <fb:control>
+                <Select
+                  id="filterCustomerSelect"
+                  width="100%"
+                  selectedKey="{ui>/filterCustomer}"
+                  items="{/Customers}">
+                  <core:Item key="{key}" text="{name}" />
+                </Select>
+              </fb:control>
+            </fb:FilterGroupItem>
+
+            <!-- Planned Date Filter -->
+            <fb:FilterGroupItem
+              name="PlannedDate"
+              label="{i18n>filterPlannedDate}"
+              groupName="Basic"
+              visibleInFilterBar="true">
+              <fb:control>
+                <DatePicker
+                  id="filterDateInput"
+                  width="100%"
+                  dateValue="{ui>/filterPlannedDate}"
+                  valueFormat="yyyy-MM-dd"
+                  displayFormat="medium"
+                  placeholder="{i18n>filterPlannedDate}" />
+              </fb:control>
+            </fb:FilterGroupItem>
+          </fb:filterGroupItems>
+        </fb:FilterBar>
+
+        <!-- Table Scroll Container with fixed columns header and scrollable line items -->
+        <ScrollContainer
+          id="tableScrollContainer"
+          width="100%"
+          height="{ui>/tableScrollHeight}"
+          vertical="true"
+          horizontal="false"
+          focusable="true"
+          class="salesOrdersScrollContainer sapUiSmallMarginTop">
+          <Table
+            id="salesOrdersTable"
+            items="{path: '/FilteredSalesOrders'}"
+            mode="MultiSelect"
+            selectionChange=".onSelectionChange"
+            contextualWidth="Auto"
+            sticky="HeaderToolbar,ColumnHeaders"
+            growing="false"
+            noDataText="{i18n>noSalesOrdersText}">
+            <headerToolbar>
+              <OverflowToolbar id="tableToolbar">
+                <Title
+                  id="titleSalesOrders"
+                  level="H3"
+                  text="{= ${i18n>tableTitle} + ' (' + ${ui>/filteredCount} + ')' }" />
+                <ToolbarSpacer />
+                <MenuButton id="btnViewMenu" icon="sap-icon://list" text="View" type="Transparent">
+                  <menu>
+                    <Menu>
+                      <MenuItem text="View Order List" icon="sap-icon://table-view" press=".onViewOrderList" />
+                      <MenuItem text="View Delivery List" icon="sap-icon://shipping-status" press=".onViewDeliveryList" />
+                    </Menu>
+                  </menu>
+                </MenuButton>
+                <SearchField
+                  id="tableSearchField"
+                  width="240px"
+                  placeholder="{i18n>searchPlaceholderShort}"
+                  value="{ui>/searchKeyword}"
+                  search=".onTableSearch"
+                  liveChange=".onTableLiveSearch" />
+                <Button
+                  id="btnCreateDelivery"
+                  text="{i18n>btnCreateDelivery}"
+                  type="Emphasized"
+                  icon="sap-icon://add"
+                  enabled="{= ${ui>/selectedOrderCount} > 0 }"
+                  press=".onCreateDeliveryPress" />
+              </OverflowToolbar>
+            </headerToolbar>
+
+            <columns>
+              <Column width="15%" visible="{ui>/showDeliveryNumberColumn}">
+                <Text text="{i18n>colDeliveryNumber}" />
+              </Column>
+              <Column width="15%">
+                <Text text="{i18n>colSalesOrder}" />
+              </Column>
+              <Column width="22%" minScreenWidth="Tablet" demandPopin="true">
+                <Text text="{i18n>colSoldTo}" />
+              </Column>
+              <Column width="27%" minScreenWidth="Desktop" demandPopin="true">
+                <Text text="{i18n>colShipTo}" />
+              </Column>
+              <Column width="16%">
+                <Text text="{i18n>colPlannedDate}" />
+              </Column>
+              <Column width="10%" hAlign="Center" minScreenWidth="Tablet" demandPopin="true">
+                <Text text="{i18n>colShippingPoint}" />
+              </Column>
+              <!-- <Column width="10%" hAlign="End">
+                <Text text="{i18n>colStatus}" />
+              </Column> -->
+            </columns>
+
+            <items>
+              <ColumnListItem
+                type="Navigation"
+                press=".onOrderRowPress"
+                selected="{Selected}">
+                <cells>
+                  <ObjectIdentifier
+                    title="{DeliveryNumber}"
+                    titleActive="true"
+                    titlePress=".onDeliveryNumberPress" />
+                  <!-- Sales Order ID with Click Link -->
+                  <ObjectIdentifier
+                    title="{SalesOrder}"
+                    titleActive="true"
+                    titlePress=".onOrderNumberPress" />
+
+                  <!-- Sold-to Party -->
+                  <VBox>
+                    <Text text="{SoldToParty}" class="sapUiTinyMarginBottom" />
+                  </VBox>
+
+                  <!-- Ship-to Party -->
+                  <VBox>
+                    <Text text="{ShipToParty}" class="sapUiTinyMarginBottom" />
+                  </VBox>
+
+                  <!-- Planned GI Date -->
+                  <Text text="{PlannedGIDate}" />
+
+                  <!-- Shipping Point -->
+                  <Text text="{ShippingPoint}" />
+
+                  <!-- Status with Semantic Color -->
+                  <!-- <ObjectStatus
+                    text="{Status}"
+                    state="{path: 'Status', formatter: '.formatter.statusState'}"/> -->
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </ScrollContainer>
+      </VBox>
+    </content>
+
+  </Page>
+
+</mvc:View>

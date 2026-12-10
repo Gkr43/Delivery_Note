@@ -1,0 +1,13 @@
+<mvc:View
+  controllerName="pepkor.deliverynote.controller.App"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.f"
+  displayBlock="true"
+  height="100%">
+
+  <App id="app" class="sapUiSizeCompact">
+    <!-- Routing pages rendered here -->
+  </App>
+
+</mvc:View>

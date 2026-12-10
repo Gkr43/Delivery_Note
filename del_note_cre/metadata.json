@@ -1,0 +1,6 @@
+{
+  "name": "Delivery Note Creation",
+  "description": "Pepkor Lifestyle SAP Fiori Outbound Delivery Note Creation application with MVC architecture, XML views, and JavaScript controllers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

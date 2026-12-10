@@ -1,0 +1,17 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+  <SelectDialog
+    id="storageLocationSelectDialog"
+    title="{i18n>dialogSelectSlocTitle}"
+    search=".onStorageLocationSearch"
+    confirm=".onStorageLocationConfirm"
+    cancel=".onStorageLocationCancel"
+    items="{ui>/availableStorageLocations}">
+    <StandardListItem
+      title="{ui>key}"
+      description="{ui>name}"
+      info="{ui>plant}"
+      icon="sap-icon://inventory" />
+  </SelectDialog>
+</core:FragmentDefinition>

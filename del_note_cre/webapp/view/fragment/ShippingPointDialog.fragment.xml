@@ -1,0 +1,17 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+  <SelectDialog
+    id="shippingPointSelectDialog"
+    title="{i18n>dialogSelectShippingPointTitle}"
+    search=".onShippingPointSearch"
+    confirm=".onShippingPointConfirm"
+    cancel=".onShippingPointCancel"
+    items="{/ShippingPoints}">
+    <StandardListItem
+      title="{key}"
+      description="{name}"
+      info="{location}"
+      icon="sap-icon://shipping-status" />
+  </SelectDialog>
+</core:FragmentDefinition>

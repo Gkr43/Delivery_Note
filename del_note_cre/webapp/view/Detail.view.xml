@@ -1,0 +1,300 @@
+<mvc:View
+  controllerName="pepkor.deliverynote.controller.Detail"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.f"
+  xmlns:form="sap.ui.layout.form"
+  xmlns:layout="sap.ui.layout"
+  xmlns:core="sap.ui.core"
+  height="100%">
+
+  <Page
+    id="detailPage"
+    title="{ui>/detailPageTitle}"
+    showNavButton="true"
+    navButtonPress=".onNavBack"
+        showFooter="{= ${ui>/detailMode} !== 'display' || !!${headerModel>/DeliveryNumber} }"
+    enableScrolling="true"
+    backgroundDesign="Solid">
+
+    <content>
+      <VBox class="sapUiResponsiveMargin">
+        <!-- Header Key Info in ObjectHeader Control -->
+        <!-- <ObjectHeader
+          id="detailObjectHeader"
+          title="{currentSO>/SalesOrder}"
+          intro="{i18n>headerRefSO}"
+          icon="sap-icon://sales-order"
+          responsive="true"
+          fullScreenOptimized="false"
+          backgroundDesign="Translucent"
+          class="sapUiSmallMarginBottom"> -->
+          <ObjectHeader
+            id="detailObjectHeader"
+
+            title="{= ${headerModel>/OpenedFrom} === 'Delivery'
+                ? ${headerModel>/DeliveryNumber}
+                : ${currentSO>/SalesOrder} }"
+
+            intro="{= ${headerModel>/OpenedFrom} === 'Delivery'
+                ? 'Delivery Number'
+                : 'Sales Order Number' }"
+
+            icon="sap-icon://sales-order"
+            responsive="true"
+            fullScreenOptimized="false"
+            backgroundDesign="Translucent"
+            class="sapUiSmallMarginBottom">
+          <attributes>
+           
+            <ObjectAttribute
+              id="attrShippingPoint"
+              title="{i18n>headerShippingPoint}"
+              text="{currentSO>/ShippingPointName}" />
+            <ObjectAttribute
+              id="attrShipTo"
+              title="{i18n>colShipTo}"
+              text="{currentSO>/ShipToPartyId} - {currentSO>/ShipToParty}" />
+            <ObjectAttribute
+              id="attrPlannedDate"
+              title="{i18n>headerPlannedDate}"
+              text="{currentSO>/PlannedGIDate}" />
+           
+          </attributes>
+          <statuses>
+            <ObjectStatus
+              id="statusOrder"
+              title="{i18n>colStatus}"
+              text="{currentSO>/Status}"
+              state="{currentSO>/StatusState}" />
+            
+          </statuses>
+        </ObjectHeader>
+
+        <!-- Form Cards: General Info & Shipping Data (Equal height with 4-line Delivery Address) -->
+        <layout:Grid defaultSpan="XL6 L6 M12 S12" vSpacing="0" class="detailEqualPanelsGrid">
+          <!-- General Information Box -->
+          <Panel headerText="{i18n>secGeneralInfo}" expandable="false" height="100%" class="equalHeightPanel">
+            <VBox class="sapUiSmallMargin">
+              <HBox alignItems="Center" wrap="NoWrap" class="sapUiTinyMarginBottom">
+                <Label text="{i18n>fieldShipToParty}" width="160px" />
+                <Text text="{currentSO>/ShipToPartyId} - {currentSO>/ShipToParty}" />
+              </HBox>
+
+              <HBox alignItems="Center" wrap="NoWrap" class="sapUiTinyMarginBottom">
+                <Label text="{i18n>fieldIncoterms}" width="160px" />
+                <Input
+                  id="inputIncoterms"
+                  value="{currentSO>/Incoterms}"
+                  width="280px"
+                  placeholder="{i18n>placeholderIncoterms}"
+                  liveChange=".onIncotermsLiveChange"
+                  editable="{= ${ui>/detailMode} !== 'display' }"
+                  change=".onIncotermsChange"
+                  valueState="{currentSO>/IncotermsValueState}"
+                  valueStateText="{currentSO>/IncotermsValueStateText}" />
+              </HBox>
+
+              <HBox alignItems="Center" wrap="NoWrap" class="sapUiTinyMarginBottom">
+                <Label text="{i18n>fieldDocDate}" width="160px" />
+                <Text text="{currentSO>/DocumentDate}" />
+              </HBox>
+
+              <HBox alignItems="Center" wrap="NoWrap" class="sapUiTinyMarginBottom">
+                <Label text="{i18n>fieldGrossWeight}" width="160px" />
+                <Text text="{currentSO>/GrossWeight}" />
+              </HBox>
+            </VBox>
+          </Panel>
+
+          <!-- Shipping Data Box -->
+          <Panel headerText="{i18n>secShippingData}" expandable="false" height="100%" class="equalHeightPanel">
+            <VBox class="sapUiSmallMargin">
+              <HBox alignItems="Start" wrap="NoWrap" class="sapUiTinyMarginBottom">
+                <Label text="{i18n>fieldDeliveryAddress}" width="160px" class="sapUiTinyMarginTop" />
+                <TextArea
+                  value="{currentSO>/ShipToAddress}"
+                  rows="4"
+                  width="280px"
+                  editable="false" />
+              </HBox>
+
+              <HBox alignItems="Center" wrap="NoWrap" class="sapUiTinyMarginBottom">
+                <Label text="{i18n>fieldPlannedGI}" width="160px" />
+                <DatePicker
+                  value="{currentSO>/PlannedGIDateRaw}"
+                  valueFormat="yyyy-MM-dd"
+                  displayFormat="medium"
+                  width="280px"
+                  editable="false" />
+              </HBox>
+
+              <HBox alignItems="Center" wrap="NoWrap" class="sapUiTinyMarginBottom">
+                <Label text="{i18n>fieldActualGI}" required="true" width="160px" />
+                <DatePicker
+                  id="actualGIDatePicker"
+                  value="{ui>/actualGIDate}"
+                  valueFormat="yyyy-MM-dd"
+                  displayFormat="medium"
+                  width="280px"
+                  change=".onActualGIDateChange"
+                  editable="{= ${ui>/detailMode} !== 'display' }"
+                  valueState="{ui>/actualGIDateValueState}"
+                  valueStateText="{ui>/actualGIDateValueStateText}"
+                  placeholder="{i18n>placeholderDate}" />
+              </HBox>
+            </VBox>
+          </Panel>
+        </layout:Grid>
+
+        <!-- Line Items Section matching Page 9 -->
+        <Table
+          id="detailItemsTable"
+          items="{currentSO>/Items}"
+          mode="{= ${ui>/detailMode} === 'change' ? 'MultiSelect' : 'None' }"
+          noDataText="{i18n>noLineItemsText}"
+          class="sapUiTinyMarginTop">
+          <headerToolbar>
+            <OverflowToolbar>
+              <Title
+                level="H3"
+                text="{= ${i18n>secLineItems} + ' (' + (${currentSO>/Items} ? ${currentSO>/Items}.length : 0) + ')' }" />
+                          <ToolbarSpacer />
+              <Button
+                text="Delete Items"
+                icon="sap-icon://delete"
+                type="Transparent"
+                visible="{= ${ui>/detailMode} === 'change' }"
+                press=".onDeleteSelectedItems" />
+            </OverflowToolbar>
+          </headerToolbar>
+
+          <columns>
+            <Column width="6%">
+              <Text text="{i18n>colItem}" />
+            </Column>
+            <Column width="12%">
+              <Text text="{i18n>colMaterial}" />
+            </Column>
+            <Column width="24%">
+              <Text text="{i18n>colDescription}" />
+            </Column>
+            <Column width="8%" hAlign="End">
+              <Text text="{i18n>colOrderQty}" />
+            </Column>
+            <Column width="16%" hAlign="Center">
+              <Text text="{i18n>colDeliveryQty}" />
+            </Column>
+            <Column width="6%" hAlign="Center">
+              <Text text="{i18n>colUoM}" />
+            </Column>
+            <Column width="8%" hAlign="Center">
+              <Text text="{i18n>colPlant}" />
+            </Column>
+            <Column width="12%">
+              <Text text="{i18n>colStorageLocation}" />
+            </Column>
+            <Column width="8%" hAlign="End">
+              <Text text="{i18n>colItemStatus}" />
+            </Column>
+          </columns>
+
+          <items>
+            <ColumnListItem selected="{currentSO>Selected}">
+              <cells>
+                <!-- Item -->
+                <Text text="{currentSO>Item}" />
+
+                <!-- Material -->
+                <ObjectIdentifier title="{currentSO>Material}" />
+
+                <!-- Description -->
+                <Text text="{currentSO>Description}" />
+
+                <!-- Order Qty -->
+                <Text text="{currentSO>OrderQty}" />
+
+                <!-- Editable Delivery Qty with Step Controls and Validation Feedback -->
+                <VBox alignItems="Center">
+                  <StepInput
+                    value="{currentSO>DeliveryQty}"
+                    min="0"
+                    max="20"
+                    step="1"
+                    width="120px"
+                    change=".onDeliveryQtyChange"
+                    editable="{= ${ui>/detailMode} !== 'display' }" />
+                  <ObjectStatus
+                    text="{currentSO>QtyValueStateText}"
+                    state="{currentSO>QtyValueState}"
+                    visible="{= !!${currentSO>QtyValueStateText} }"
+                    class="sapUiTinyMarginTop" />
+                </VBox>
+
+                <!-- UoM -->
+                <Text text="{currentSO>UoM}" />
+
+                <!-- Plant -->
+                <Text text="{currentSO>Plant}" />
+
+                <!-- Storage Location (SLOC) with Value Help and Mandatory Check -->
+                <VBox>
+                  <Input
+                    value="{currentSO>StorageLocation}"
+                    showValueHelp="true"
+                    valueHelpRequest=".onStorageLocationValueHelp"
+                    liveChange=".onStorageLocationLiveChange"
+                    change=".onStorageLocationChange"
+                    editable="{= ${ui>/detailMode} !== 'display' }"
+                    valueState="{currentSO>SlocValueState}"
+                    valueStateText="{currentSO>SlocValueStateText}"
+                    width="100%"
+                    placeholder="{i18n>placeholderSloc}" />
+                  <ObjectStatus
+                    text="{currentSO>SlocValueStateText}"
+                    state="{currentSO>SlocValueState}"
+                    visible="{= ${currentSO>SlocValueState} === 'Error' }"
+                    class="sapUiTinyMarginTop" />
+                </VBox>
+
+                <!-- Status calculated via Formatter -->
+                <ObjectStatus
+                  text="{currentSO>ItemStatus}"
+                  state="{currentSO>ItemStatusState}" />
+              </cells>
+            </ColumnListItem>
+          </items>
+        </Table>
+      </VBox>
+    </content>
+
+    <!-- Footer Toolbar matching Page 9 Mockup -->
+    <footer>
+      <OverflowToolbar id="detailFooter">
+        <ToolbarSpacer />
+                <Button
+          text="Edit"
+          icon="sap-icon://edit"
+          type="Emphasized"
+          visible="{= ${ui>/detailMode} === 'display' &amp;&amp; !!${headerModel>/DeliveryNumber} }"
+          press=".onEditDelivery" />
+
+        <Button
+          text="{i18n>btnCancel}"
+          type="Transparent"
+          visible="{= ${ui>/showSaveAndCancel} !== false }"
+          press=".onCancelDetail" />
+
+        <Button
+          id="btnSaveDelivery"
+          text="{i18n>btnSave}"
+          type="Emphasized"
+          icon="sap-icon://save"
+          visible="{= ${ui>/showSaveAndCancel} !== false }"
+          press=".onSaveDelivery" />
+      </OverflowToolbar>
+    </footer>
+
+  </Page>
+
+</mvc:View>
